@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSRF Token Error</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #ffe6e6;
+        color: #a94442;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        flex-direction: column;
+      }
+      .error-container {
+        text-align: center;
+        border: 2px solid #a94442;
+        padding: 30px;
+        border-radius: 8px;
+        background-color: #fff0f0;
+        box-shadow: 0 0 10px rgba(169, 68, 66, 0.5);
+        max-width: 400px;
+      }
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+      a {
+        text-decoration: none;
+        color: #a94442;
+        font-weight: bold;
+        border: 1px solid #a94442;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+      a:hover {
+        background-color: #a94442;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-container">
+      <h1>CSRF Token Error</h1>
+      <p>Your session has expired or the form submission was invalid.</p>
+      <p>Please try submitting the form again.</p>
+      <a href="/">Return to Home</a>
+    </div>
+  </body>
+</html>

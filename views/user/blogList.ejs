@@ -1,0 +1,55 @@
+<%- include('../includes/head.ejs') %> <%-
+include('../includes/navigation.ejs')%>
+
+<div class="add-post-container">
+  <a href="/user/dashboard" class="add-post-btn">Add Post</a>
+</div>
+
+<table border="1" cellpadding="10" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Image</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% response.forEach(function(item) { %>
+    <tr>
+      <td><%= item.title %></td>
+      <td><%= item.description %></td>
+      <td>
+        <img
+          src="/<%= item.imageUrl.replace(/\\/g, '/') %>"
+          alt="Sample Image 1"
+          width="100"
+        />
+      </td>
+      <td>
+        <a href="edit/<%= item._id %>" class="btn-update">Edit</a>
+        <form method="post" action="delete" style="all: unset">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <input type="hidden" name="blog_id" value="<%= item._id %>" />
+          <button
+            type="submit"
+            class="btn-delete"
+            style="
+              background-color: #007bff;
+              color: white;
+              border: none;
+              font-size: 16px;
+              width: 80px;
+              padding: 9px;
+            "
+          >
+            Delete
+          </button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../includes/end.ejs') %>

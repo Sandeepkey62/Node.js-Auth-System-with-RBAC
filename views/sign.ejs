@@ -1,0 +1,59 @@
+
+  <%- include('./includes/head.ejs')%>
+
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs')%>
+    <div>
+      <% if (errorMessage) { %>
+  <div style="color: red; margin-bottom: 15px;text-align: center;">
+    <%= errorMessage %>
+  </div>
+<% } %>
+      <form
+        action="/signPost"
+        method="post"
+        style="max-width: 400px; margin: auto"
+      >
+        <div style="margin-bottom: 15px">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label for="name">Name</label>
+          <input type="text" name="name" id="name" value="<%= oldInput ? oldInput.name : '' %>"  required />
+          <% if (errors && errors.name) { %>
+      <p style="color: red;"><%= errors.name %></p>
+    <% } %>
+        </div>
+    
+        <div style="margin-bottom: 15px">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" value="<%= oldInput ? oldInput.email : '' %>"  required />
+          <% if (errors && errors.email) { %>
+      <p style="color: red;"><%= errors.email %></p>
+    <% } %>
+        </div>
+
+        <div style="margin-bottom: 15px">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" required />
+            <% if (errors && errors.password) { %>
+      <p style="color: red;"><%= errors.password %></p>
+    <% } %>
+        </div>
+
+        <div style="margin-bottom: 15px">
+          <label for="cnf_password">Confirm Password</label>
+          <input
+            type="password"
+            name="cnf_password"
+            id="cnf_password"
+            required
+          />
+            <% if (errors && errors.cnf_password) { %>
+      <p style="color: red;"><%= errors.cnf_password %></p>
+    <% } %>
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <%- include('./includes/end.ejs')%>
+

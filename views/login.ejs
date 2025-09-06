@@ -1,0 +1,30 @@
+    <%- include('./includes/head.ejs')%>
+  </head>
+  <body>
+    <%- include('./includes/navigation.ejs')%>
+    <div>
+         <% if (errorMessage) { %>
+  <div style="color: red; margin-bottom: 15px;text-align: center;">
+    <%= errorMessage %>
+  </div>
+<% } %>
+      <form
+        action="/loginPost"
+        method="post"
+        style="max-width: 400px; margin: auto"
+      >
+        <div style="margin-bottom: 15px">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" value="<%= oldInput ? oldInput.email : '' %>" required />
+        </div>
+
+        <div style="margin-bottom: 15px">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" required />
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <%- include('./includes/end.ejs')%>

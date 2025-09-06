@@ -1,0 +1,15 @@
+<header>
+  <nav>
+    <ul>
+      <% if (!session.role) { %>
+      <li><a href="/login">Login</a></li>
+      <li><a href="/">Signup</a></li>
+      <% } else if (session.role === 'admin') { %>
+      <li><a href="/admin/dashboard">Admin Dashboard</a></li>
+      <% } else if (session.role === 'user') { %>
+      <li><a href="/user/dashboard">Dashboard</a></li>
+      <li><a href="/user/blogList">Blog</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>
